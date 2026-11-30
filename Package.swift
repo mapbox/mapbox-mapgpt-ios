@@ -3,26 +3,26 @@
 
 import PackageDescription
 
-let commonVersion: Version = "24.35.3"
-let navNativeVersion: Version = "324.35.3"
+let commonVersion: Version = "24.37.0-rc.1"
+let navNativeVersion: Version = "324.37.0-rc.1"
 
-let version = "3.35.3"
-let mapGptVersion = "3.35.3"
+let version = "3.37.0-rc.1"
+let mapGptVersion = "3.37.0-rc.1"
 
 let binaries = [
-  "MapboxCoreMaps": "b519b8329834bc09b54329df2041714757faad8cf39152b2bc8759c56a2f9177",
-  "MapboxDirections": "d9129b70d6d4ee0aa34f06ad4bc591e210e690c9e551f6139f1bb6ccaea5959a",
-  "MapboxMaps": "5fd4716092512d4f1cda09881ce8b7876dfde443c6780bc337a2325dba3d6b61",
-  "MapboxNavigationCore": "b17f9c18a4adebcf8e830e8e15aa4f24264ff54725b53d13d7ca0db7afaa37ee",
-  "MapboxNavigationUIKit": "7967c46d4ccbf309f7f6380db9804432b0abe91b7c216c2a951210e1f01eb71e",
-  "_MapboxNavigationHelpers": "517df4e693cb3530b560e6200d15eb5b4c831acbfa5afab06f3cb25d07d7a1ea",
+  "MapboxCoreMaps": "143fee8f944f5ed310077037523c9c94e27dad8c4d887dc9864dac1988f569f1",
+  "MapboxDirections": "58a7b5d17a76fd9161fbca53009d672c2fd66111845cb14b656112afef273538",
+  "MapboxMaps": "3b1f039c179655268ddb4c02370ac04c0c7431297f8d9baedafb913bc8c2e78b",
+  "MapboxNavigationCore": "39940306c7b034bf6643b6edc02455f84af7c739718256f1046aacdd76d54488",
+  "MapboxNavigationUIKit": "0cbc5c1b77efade623ae4f6cc3db2a3b1f3076dfac4dd94f46c12abce809fbd2",
+  "_MapboxNavigationHelpers": "1c661242dc813dba19a16ad9ed8e6685383d7b05f138b25e5ad0832db9d69ebe",
   "_MapboxNavigationLocalization":
-    "59447e9a670e584efc8bb0c5009517aa5778440c5d186258a06545a23104badd",
+    "1ad08415a994406fb5a9967cd38bb9a634d79e411be06b5be3dbb0314d420711",
 ]
 
 let libraries = [
-  "MapboxMapGpt": "be8a2a9f26154d1b9a44bb052d44a879c063615c20a8a0f8a3bdfd2e64700a7f",
-  "MapboxMapGptUI": "896a9369842fa39236441393487ccb7fa34a9d4ee5de505cb9e61410323de02b",
+  "MapboxMapGpt": "5db82d2150d71ce89b886b94f596eb1a1ab396a1a991b72144a7e3bfbddbd971",
+  "MapboxMapGptUI": "ae8df6ab392480d7c4a68babd695acf64c0708043d1147b124c3364cf5ff98a5",
 ]
 
 enum FrameworkType {
