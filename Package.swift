@@ -3,26 +3,27 @@
 
 import PackageDescription
 
-let commonVersion: Version = "24.37.0"
-let navNativeVersion: Version = "324.37.0"
+let commonVersion: Version = "24.38.0-rc.1"
+let navNativeVersion: Version = "324.38.0-rc.1"
 
-let version = "3.37.0"
-let mapGptVersion = "3.37.0"
+let version = "3.38.0-rc.1"
+let mapGptVersion = "3.38.0-rc.1"
 
 let binaries = [
-  "MapboxCoreMaps": "7767ba7e627b22fda241941966ba44800414d066d155c77e8bd1669dc3157c42",
-  "MapboxDirections": "e592cb9adca84ca9a6ed00b24b9acefa55eb93b8e06b44768b3140f4423fc218",
-  "MapboxMaps": "ab05f6d7f66fd3726a0241d50a56825582d116de557c90d3084c33c9fd09529e",
-  "MapboxNavigationCore": "7b32e4ec20afdaa8e7dfc9d71b49fdc2701bda65b9b1518ff4aa2a35a78e37bb",
-  "MapboxNavigationUIKit": "ec33413a45fe95e8ce34dced6f993b85a1d75d8c0d5fc14af8cdce0245edd54f",
-  "_MapboxNavigationHelpers": "e2fdadc2100c1e2a91bd2e1a6dfc26ff1d74c0247cf1a1d4198c0531eafae979",
+  "MapboxCoreMaps": "1b9330e8002dd33b44d37200786ca0ca406e595c7e999910af7aa6e512622369",
+  "MapboxDirections": "e00d42de7360012e2250f781a9fde0915dec9f50578bd7a2a650d8f35e628e6a",
+  "MapboxMaps": "7f31ddabb1776bd662ee0957ecf38b6a673dd9b7b161bdff4e63cf4a40f4c4df",
+  "MapboxNavigationCore": "dc3a6494d31542fbbec45f48d26bf9d59e451197714dea889fe869ac1a494bf3",
+  "MapboxNavigationUIKit": "34fe092dc8697f5c7e2fc6f7a5db8ba44d15fef93f89a5831901ff93c2a46c1b",
+  "_MapboxNavigationHelpers": "712ffe74d1042566d9fa6b92651420b3379184048e2c459135d9206bd1028040",
   "_MapboxNavigationLocalization":
-    "2aadc7b7eda8bbab7d111b205ac580a7d89b6734439c08c0f8c0ae5f6c4e29c5",
+    "1b2d98f29e485005b4fd8044eaf0314225d40f6270955afc8159f6f4f47f96b4",
+  "_MapboxDirectionsNRO": "db2617b65d1526ea039d5ff711eeb845e47ebde184c9f3b5a4b5e1310354395c",
 ]
 
 let libraries = [
-  "MapboxMapGpt": "90eceae7bc5ee53f4f226084d45b76a10be15181fa58fc0b1d23cb2751f8091c",
-  "MapboxMapGptUI": "054df82073601dbdfcd91d4afa479673a7687d4f61645ce2ea1ef074ae752ea7",
+  "MapboxMapGpt": "692bc96ab13e868be655339ce7e82a46c0f4d56578ff6ea4f472319ab525d8e6",
+  "MapboxMapGptUI": "6939d83fefef07b98b3cf0494fd0aa6fa846ef6f2fb1a971b14cc9342df5ad36",
 ]
 
 enum FrameworkType {
@@ -69,7 +70,7 @@ func packageDependencies() -> [Package.Dependency] {
 
 let package = Package(
   name: "MapboxMapGpt",
-  platforms: [.iOS(.v14)],
+  platforms: [.iOS(.v15)],
   products: [
     .library(
       name: "MapboxMapGpt",
@@ -160,7 +161,9 @@ func wrapperTargets() -> [Target] {
       name: "MapboxDirectionsWrapper",
       dependencies: [
         "MapboxDirections",
+        "_MapboxDirectionsNRO",
         .product(name: "MapboxCommon", package: "mapbox-common-ios"),
+        .product(name: "MapboxNavigationNative", package: "mapbox-navigation-native-ios"),
       ],
       path: "Sources/.empty/MapboxDirectionsWrapper"
     ),
